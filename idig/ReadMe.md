@@ -13,14 +13,14 @@
 	* [3a. Create project](#create-project)
 	* [3b. Create MCP Server based on customerdb RestAPI ](#add-api)
 	* [3c. Add Parse and set Policies](#config-api-gateway-policy)
-- [4. Publish to Portal](#publish-api)
-- [5. Subscribe and test MCP in Portal](#devportal-subscribe)
-- [6. Check Analytics for the MCP](#test-api)
-- [7. Create LLM Proxy (WatsonX)](#create-project)
-- [8. Publish LLM](#publish-api)
-- [9. Subscribe and test LLM in Portal](#devportal-subscribe)
-- [10. Check Analytics for the LLM](#test-api)
-- [11. Summary](#summary)
+	* [3d. Publish to Portal](#publish-api)
+	* [3e. Subscribe and test MCP in Portal](#devportal-subscribe)
+	* [3f. Check Analytics for the MCP](#test-api)
+- [4. Create LLM Proxy (WatsonX)](#create-project)
+ 	* [4a. Publish LLM](#publish-api)
+	* [4b. Subscribe and test LLM in Portal](#devportal-subscribe)
+	* [4c. Check Analytics for the LLM](#test-api)
+- [5. Summary](#summary)
 
 ---
 

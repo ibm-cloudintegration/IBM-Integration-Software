@@ -26,6 +26,15 @@
 
 # 1. Introduction <a name="introduction"></a>
 
+As AI assistants and agents evolve from information retrieval systems into autonomous actors, enterprise APIs become critical control points for how AI interacts with business systems. Most organizations already expose valuable business capabilities through APIs. The challenge is no longer how to build those capabilities, but how to safely make them available to AI-driven consumers while maintaining governance, security, compliance, and operational control.
+
+**AI agents** introduce a new class of consumer that discovers tools dynamically, reasons at runtime, and interacts with enterprise systems in less predictable ways than traditional applications. Unlike conventional consumers that follow predefined integration paths, AI agents select which tools and APIs to invoke based on user intent, context, and available capability descriptions. This shift requires an expanded approach to API governance that includes discoverability, tool usability, and controlled AI exposure alongside traditional concerns such as authentication, authorization, rate limiting, and observability.
+
+**IBM API Connect v12** is IBM's enterprise API management platform for the complete API lifecycle. It enables organizations to design, secure, publish, manage, discover, and govern APIs across on-premises, hybrid-cloud, and multi-cloud environments. API Connect serves as the system of record for API definitions, products, security policies, subscription management, analytics, and lifecycle governance, providing the operational controls required for enterprise-scale API programs.
+
+To extend these capabilities to AI-driven consumers, IBM provides **IBM DataPower Interact Gateway**. Built on the DataPower Nano Gateway architecture, Interact Gateway adds AI interaction management capabilities that govern, secure, and monitor how applications and AI agents access enterprise services and AI models. As an MCP Gateway, it can expose approved enterprise APIs as Model Context Protocol (MCP) tools that AI agents can discover and invoke. As an LLM Gateway, it provides governed access to external model providers while applying centralized security, policy enforcement, observability, and usage controls. Rather than exposing enterprise services directly to AI agents, Interact Gateway enables organizations to control which capabilities are available, enrich them with AI-specific metadata, and enforce governance policies consistently across AI and API interactions.
+
+
 In this lab, you will get a chance to use the IBM API Connect (APIC) Studio and its intuitive interface to import and edit an API using the OpenAPI definition (YAML) of an existing Customer Database RESTful web service.
 
 In this tutorial, you will explore the following key capabilities:

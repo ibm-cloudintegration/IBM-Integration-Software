@@ -27,7 +27,9 @@ Lab prerequisite: "Create and Secure an API with DataPower API Gateway"
 
 In this lab, we will secure the Customer Database API that was created in the "Create and Secure an API with DataPower API Gateway" lab to protect the resources exposed by IBM API Connect. Consumers of our API will be required to obtain and provide a valid OAuth token before they can invoke the Customer Database API. 
 
-**Pre-Requisite:** Finish **Create and Secure an API with DataPower API Gateway** before this. <br>
+**%%%%%%   Pre-Requisite: %%%%%%%%** <br>
+Finish **Create and Secure an API with DataPower API Gateway** before this. <br>
+<br>
 
 # 2. Configure OAuth Security <a name="configure_oauth"></a>
 
@@ -153,22 +155,16 @@ Note: Make sure to replace student(n) with your student number. Example student1
 
 # 5. Update customer-database-agw API <a name="update_api"></a>
 
-1\. In the left menu, click on **API Studio**.
+1\. In the left menu, click on **API Studio**, then click on customer-database-agw project. .
 
 ![alt text](./images/image-20.png)
 
-Select customer-database-agw project. <br>
-
-![alt text](./images/image-21.png)
-
-Click on your API, customer-database-agw. <br>
-
+Click Components tab, <br>
 ![alt text](./images/image-22.png)
 
-Scoll down to Components section, then click on \<Add a new security schema\>. <br>
+scroll down to **Security schemes** section, then click on **\<Add a new security schema\>**. <br>
 
 ![alt text](./images/image-23.png)
-
 
 ## 5a. Add OAuth Security <a name="oauth_customer"></a>
 
@@ -178,11 +174,22 @@ Scoll down to Components section, then click on \<Add a new security schema\>. <
 
 Click \<Add\>. <br>
 
-2\. For the **"Catalog"** select **Sandbox**, for the **"OAuth Provider"** select **student1-oauth**, for the **Scope" select **"Resource Owner - Password"**. <br>
+2\. Add OAuth Provider.
+
+![alt text](images/image-24a.png)
+
+3\. For the **"Catalog"** select **Sandbox**, for the **"OAuth Provider"** select **student1-oauth**, for the **Scope" select **"Resource Owner - Password"**. <br>
 
 ![alt text](./images/image-25.png)
 
-Scroll down, and you should see the **"customer"** scope, and it should select automatically. <br>
+For **Flows (grant type)** select **Resource Owner - Password**. <br>
+![alt text](image-25a.png)
+
+Scroll down, and you should see the **"customer"** scope.
+
+Click **\<Add scope\>** theb select **customer** scope.<br>
+
+![alt text](images/image-25b.png)
 
 ![alt text](./images/image-26.png)
 
@@ -200,11 +207,11 @@ Select **oauth-1**, then click \<Add\>.
 You should see **oauth-1**, along with **ClientID, Secret**. <br>
 ![alt text](./images/image-30.png)
 
-So, your API is now protected with multiple securities and the API consumers can use either security. <br>
-
 Now, select **customer** scope as below. <br>
 ![alt text](./images/image-31.png)
 
+
+So, your API is now protected with multiple securities and the API consumers can use either security. <br>
 
 
 # 6. Publish the API <a name="publish-api"></a>
@@ -213,8 +220,9 @@ Now, select **customer** scope as below. <br>
 
 ![alt text](./images/image-33.png)
 
-![alt text](./images/image-34.png)
+![alt text](./images/image-33a.png)
 
+![alt text](./images/image-34.png)
 
 
 # 7. Test OAUTH Security<a name="test_oauth"></a>
@@ -270,12 +278,12 @@ Open a **Terminal** or **Command Line** window.<br>
 Copy the below curl command into the Terminal, and replace Client ID, and Secret, and endpoint URL from the above. <br>
 
 ```
-curl -k -X POST -d "grant_type=password&client_id=REPLACE_WITH_YOUR_CLIENT_ID&client_secret=REPLACE_WITH_YOUR_CLIENT_SECRET&username=student(n))&password=passw0rd&scope=customer" REPLACE_WITH_YOUR_TOKEN_URL/student(n)-oauth/oauth2/token
+curl -k -X POST -d "grant_type=password&client_id=REPLACE_WITH_YOUR_CLIENT_ID&client_secret=REPLACE_WITH_YOUR_CLIENT_SECRET&username=student(n))&<password-from-authenticationurl>>=passw0rd&scope=customer" REPLACE_WITH_YOUR_TOKEN_URL/student(n)-oauth/oauth2/token
 ```
 
 <br>
 EXAMPLE:
-curl -k -X POST -d "grant_type=password&client_id=xxxxxx&client_secret=yyyyyy&username=student1&password=passw0rd&scope=customer" https://apim-demo-gw-gateway-cp4i-apic.apps.itz-xxxxx.infra01-lb.dal14.techzone.ibm.com/sbodapati-porg/sandbox/student1-oauth/oauth2/token
+curl -k -X POST -d "grant_type=password&client_id=xxxxxx&client_secret=yyyyyy&username=student1&password=<password-from-authenticationurl>&scope=customer" https://apim-demo-gw-gateway-cp4i-apic.apps.itz-xxxxx.infra01-lb.dal14.techzone.ibm.com/sbodapati-porg/sandbox/student1-oauth/oauth2/token
 <br>
 Output should look like below: <br>
 

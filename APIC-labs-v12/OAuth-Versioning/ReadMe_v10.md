@@ -554,7 +554,7 @@ Open a Terminal or Command Line window.<br>
 **Get Bearer Token:** <br>
 Run the curl command below. <br>
 ```
-curl -k -X POST -d "grant_type=password&client_id=REPLACE_WITH_YOUR_CLIENT_ID&client_secret=REPLACE_WITH_YOUR_CLIENT_SECRET&username=student(n))&password=passw0rd&scope=customer" REPLACE_WITH_YOUR_TOKEN_URL 
+curl -k -X POST -d "grant_type=password&client_id=REPLACE_WITH_YOUR_CLIENT_ID&client_secret=REPLACE_WITH_YOUR_CLIENT_SECRET&username=student(n))&password=<password-from-authenticationurl>>&scope=customer" REPLACE_WITH_YOUR_TOKEN_URL 
 ```
 <br>
 EXAMPLE TOKEN URL: https://apim-demo-gw-gateway-cp4i-apic.apps.65f99e15920665001e3bcf85.cloud.techzone.ibm.com/student20-porg/sandbox/student20-oauth/oauth2/token

@@ -6,13 +6,13 @@ IBM API Connect is an integrated API management offering, with capabilities and 
 [Return to main lab section](../index.md#lab-section)
 
 These lab exercises will walk you through designing, publishing, and securing APIs.
-
+<!--
 IBM API Connect has several out of the box personas. Some of these personas will be used in the context of these labs.  The [IBM API Connect V10.x Deployment WhitePaper](https://community.ibm.com/HigherLogic/System/DownloadDocumentFile.ashx?DocumentFileKey=21e9c4e0-f733-c7b1-3267-b1a604ebb0e1&forceDialog=0) has more detail.
 
 **Personas in IBM API Connect**:
 ![alt text](images/personas.png)
+-->
 
-[Return to main lab section](../index.md#lab-section)
 
 ## Lab Abstracts
 

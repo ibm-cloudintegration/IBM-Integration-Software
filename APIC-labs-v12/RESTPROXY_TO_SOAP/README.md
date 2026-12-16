@@ -8,10 +8,12 @@
 # Table of Contents
 
 - [1. Introduction](#introduction)
-- [2. IBM App Connect - Deploy Temperature Converter WebService](#app-connect-deploy)
+- [2. IBM App Connect - Deploy Temperature Converter WebService](#configure_oauth)
 - [3. IBM API Connect - Create REST Proxy from the WSDL](#apic-create-api)
-	* [3a. Add API](#apic-add-api)
-	* [3b. Publish API](#apic-publish-api)
+	* [3a. Create Project](#create-project)
+	* [3b. Create API](#create-api)
+	* [3c. Update Invoke Policy](#update-policy)
+	* [3d. Publish API](#publish-api)
 - [4. Testing REST Proxy Service](#test-api)
 - [5. Summary](#summary)
 
@@ -78,66 +80,61 @@ Click on "API Studio" icon.<br>
 
 ![Alt text](./images/image-2.png)
 
-Click on "New API Project > Create a new project".<br>
+## 3a. Create project <a name="create-project"></a>
 
+1. Click **Create**.
 ![Alt text](./images/image-4.png)
 
-Enter **"Project name"** as **"student(n)-soap-project"**, and  "Description" as **"TemperatureConverter - SOAP to REST".** <br>
 
-![alt text](./images/image-4a.png)
+1. Clicn **Project** tile. <br>
+	![alt text](images/image-4a.png)
 
+	Enter **"Project name"** as **"student(n)-soap-project"**, and  "Description" as **"TemperatureConverter - SOAP to REST".** <br>
+	![alt text](./images/image-4aa.png)
+	Click \<Create\>.
 
+	![alt text](./images/image-4ab.png)
 
-## 3a. Add API <a name="apic-add-api"></a>
+	<br>
 
-Click on the project you just created. <br>
+## 3b. Create API <a name="create-api"></a>
+
+Click on the **API** tile. <br>
 ![alt text](./images/image-4b.png)
 
-Click on **"Add API"**. <br>
+Click on **"SOAP"** tile. <br>
 ![alt text](./images/image-4c.png)
 
-Select **SOAP**. <br>
-![alt text](./images/image-4d.png)
-
 Drag and drop the zip file that you downloaded above. <br>
-
 ![alt text](./images/image-4e.png)
 
 Enter **API Name** as **student1-temperature-converter-rest-api**, then click **\<Create\>**. <br>
 ![alt text](./images/image-4f.png)
 
-Copy the highlighted **path** value (Control+c). We need update this value in the two yml files highlighed below.<br> 
+![alt text](./images/image-4fa.png)
 
-![alt text](./images/image-4g.png)
 
-Notice that it's missing part of the zip file. **its a bug, will be fixed**<br>
-![alt text](./images/image-4h.png)
 
-Paste here. <br>
-![alt text](./images/image-4i.png)
 
-Similarly, update next **yml** file as below. <br>
-![alt text](./images/image-4j.png)
 
-Click on the **Design** view. <br>
-
-![alt text](./images/image-4k.png)
+## 3c. Update Invoke Policy <a name="update-policy"></a>
 
 
 Click **Policy Sequence**, and then click **assembly**. <br>
 
 ![alt text](./images/image-4l.png)
 
-Close the Policies view. <br>
-
 ![alt text](./images/image-4m.png)
 
 Click on the "Invoke" policies and set the URL that you captured in the IBM App Connect section. <br>
 
 ![alt text](./images/image-4n.png)
+```
+Example:
+http://ace-tk-tempconverter-service-http-cp4i-ace.apps.itz-xxxxxxx.infra01-lb.wdc04.techzone.ibm.com/TemperatureConverter
+```
 
-
-## 3b. Publish API <a name="apic-publish-api"></a>
+## 3d. Publish API <a name="publish-api"></a>
 
 Click **Publish**. <br>
 
@@ -162,7 +159,6 @@ Click \<Catalog settings\> tab, then click on **Portal**.<br>
 <br>
 
 # 4. Testing REST Proxy Service<a name="test-api"></a>
-
 
 Click on the "API Products" tab.<br>
 ![alt text](./images/image-15.png)

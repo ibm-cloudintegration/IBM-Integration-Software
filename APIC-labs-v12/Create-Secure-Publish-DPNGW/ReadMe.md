@@ -11,11 +11,9 @@
 - [2. IBM App Connect - Deploying the backend REST Service](#deploy)
 - [3. Import an API into the Developer Workspace](#import_api)
 	* [3a. Create project](#create-project)
-	* [3b. Add API ](#add-api)
-	* [3c. Rename API ](#rename-api)
+	* [3b. Create API ](#add-api)
+	* [3c. Configure Security](#config-api-security)
 	* [3d. Configure DataPower Nano Gateway Policy](#config-api-gateway-policy)
-	* [3e. Configure CORS](#config-api-cors)
-	* [3f. Configure Security](#config-api-security)
 - [4. Publish API](#publish-api)
 - [5. API Connect Developer Portal<](#devportal)
 	* [5a. Subscribe API](#devportal-subscribe)
@@ -44,10 +42,7 @@ In this tutorial, you will explore the following key capabilities:
 
 
 **What is IBM DataPower Nano Gateway?**<br>
-IBM DataPower Nano Gateway is a lightweight, ultra-fast gateway service with a 1% CPU and 20 MB footprint, built from the ground up for modern, cloud-native workloads, containerized API gateway built on the IBM DataPower technology foundation. 
-<br>
-![alt text](./images/image-49.png)
-
+IBM DataPower Nano Gateway is a lightweight, containerized API gateway built on the IBM DataPower technology foundation. <br>
 
 **What It Is:** 
 A minimal-footprint API gateway designed for edge deployments, microservices environments, and resource-constrained infrastructure — as opposed to the full IBM DataPower Gateway which runs on dedicated hardware or full VMs.
@@ -109,7 +104,7 @@ First, you will deploy a Customer Database REST service and then you will downlo
 
 # 3. IBM Api Connect - Import backend REST API <a name="import_api"></a>
 
-You will be importing the backend REST API definition into IBM API Connect Studio, then you will configure the API to enable Security, CORS, and finally publish the API to community. <br>
+You will be importing the backend REST API definition into IBM API Connect Studio, then you will configure the API to enable Security, and finally publish the API to community. <br>
 
 1. Navigate to the API Connect instance.
 
@@ -128,124 +123,115 @@ You will be importing the backend REST API definition into IBM API Connect Studi
 ![alt text](images/image-5.png)
 
 
+## 3a. Create Project <a name="create-project"></a>
 
-## 3a. Create project <a name="create-project"></a>
-
-1. Click **Create New Project**.
+1. Click **Create**.
 ![alt text](images/image-6.png)
 
-	Name it customer-database-ngw, where ngw stands for the Nano Gateway. <br>
-![alt text](images/image-6a.png)
+1. Clicn **Project** tile. <br>
+	![alt text](images/image-6a.png)
+
+1. Enter, <br>
+Project Name: **customer-database-agw**, where ngw stands for the Nano Gateway. <br>
+Description: **Customer Database for DataPower Nano Gateway** (optional) <br>
+
+	![alt text](images/image-6b.png)
+
+	Click **\<Create\>**. <br>
+
+	![alt text](images/image-6c.png)
 
 
-1.  Open the project customer-database-ngw. 
-![alt text](images/image-6b.png)
+<br>
+
+## 3b. Create API <a name="add-api"></a>
 
 
-## 3b. Add API <a name="add-api"></a>
+1.	Click **API**. <br>
 
-1. Click "Add API"
-![alt text](images/image-6c.png)
+	![alt text](images/image-6d.png)
 
-1. Click "Import". 
-![alt text](images/image-6d.png)
+	Click **REST**. <br>
+	![alt text](images/image-6i.png)
 
-1. Click on "drag and drop" 
-![alt text](./images/image-6e.png)
+	Click "Choose from file". <br>
 
-1. Select Customer_Database-1.0.0.yaml <br>
-![alt text](./images/image-6f.png)
+	
+	Click on "drag and drop" 
 
-1. Click \<Create\>. <br>
-![alt text](./images/image-6g.png)
+	Select Customer_Database-1.0.0.yaml <br>
+	![alt text](./images/image-6f.png)
+
+	Fill in the values as below. <br>
+
+	![alt text](./images/image-6e.png)
+	
+	Clicn **\<Next\>** <br>
+
+	Select gateway as **"DataPower API Gateway"**, <br>
+	Policy Sequence Name: **customer-database-agw-policy** <br>
+
+	![alt text](images/image-6h.png)
+
+	Clicn **\<Create\>** <br>
 
 	Your backend REST API has been imported successfully. <br>
+	
+	![alt text](./images/image-6g.png)
 
 
-## 3c. Rename the API <a name="rename-api"></a>
-![alt text](images/image-43.png)
 
-Change the name to customer-database-ngw, then click \<Update\>.
+## 3c. Configure Security<a name="config-api-security"></a>
 
-![alt text](images/image-43a.png)
+1. Click the Components section
 
-## 3d. Configure API - Add Gateway Policy<a name="config-api-gateway-policy"></a>
+	![alt text](images/image-9a.png)
 
-1. Click (+) sign next to "Policy Sequence". <br>
+1. Scroll down to **Security Scheme** section, and Click **\<Add security scheme\>**. <br>
+
+	![alt text](images/image-9b.png)
+
+1. Add "X-IBM-Client-Id". <br>
+	![alt text](images/image-9c.png)
+
+1.	Similarly, add "X-IBM-Client-Secret". <br>
+	![alt text](images/image-9d.png)
+
+	![alt text](images/image-9e.png)
+
+1. Now scroll to the top then click "Security" section. <br>
+	![alt text](images/image-9f.png)
+
+
+1. Click on <\Add Security Schema\>. <br>
+	![alt text](images/image-9g.png)
+
+1. First, select both apikeys, then click on <\Create AND group (2 selected)\> button. <br>
+![alt text](images/image-9h.png)
+
+1. Now, click <\Add\>. <br>
+	![alt text](images/image-9i.png)
+
+	![alt text](images/image-9j.png)
+
+<br>
+
+
+
+## 3d. Configure DataPower API Gateway Policy<a name="config-api-gateway-policy"></a>
+
+1. Click the policy under 
 ![alt text](./images/image-7a.png)
 
-
-1. Select "DataPower Nano Gateway", and name the policy as "customer-database-ngw-policy", then select the API using the drop-down. <br>
-Click \<Add\>.
+1. Click on "Invoke" policy, and make sure the URL is populated and it starts with double quotes. <br>
 ![alt text](./images/image-7b.png)
 
 
-1. Click on "Invoke" policy. <br>
+1. Make sure **& $relativeUrl('request')** is at end of the backend URL. <br>
 ![alt text](./images/image-7c.png)
 
-	Wrap the endpoint URL with single quotes, then append & $relativeUrl('request') after the single quote (including &). <br>
-	![alt text](./images/image-7d.png)
 <br>
-![alt text](./images/image-7e.png)
 
-1. Change URL Type to be Jsonata
-![alt text](./images/image-7f.png)
-
-1. Scroll down to TLS client profile on Invoke policy.
-
-	Provide value for TLS client profile - **tls-client-profile-catalog-default:1.0.0**
-
-	(It is the TLS profile name of Sandbox catalog along with version which we are going to use while calling https backend. Make sure there is no space at the end of the line if you copy paste.) We now have an API and NanoGw policy created associated to it. Next, we will publish the API.
-
-	![alt text](./images/image-48.png)
-
-	For non-Sandbox Catalogs, the TLS Client Profile needs to be added in the Catalog Settings —> TLS Client Profiles
-
-## 3e. Configure CORS<a name="config-api-cors"></a>
-
-1. Click on the API Customer_Database under APIs section (left), then scroll down and click on CORS (Cross-Origin Resource Sharing). <br>
-
-1. Click <\Add\>. <br>
-![alt text](./images/image-8a.png)
-
-1. Enter name, namespace (project), then click <\Add\>. <br>
-![alt text](./images/image-8b.png)
-
-1. Edit CORS. <br>
-![alt text](./images/image-8c.png)
-
-	SCROLL down, and uncheck "Expose headers", then Save. <br>
-![alt text](./images/image-8d.png)
-
-
-## 3f. Configure Security<a name="config-api-security"></a>
-
-1. Click the Components section
-Scroll down to "Components" section, then on the right side again scroll down to "Security Schemas" section. <br>
-
-1. Click <\Add Security Schema\>. <br>
-![alt text](./images/image-9a.png)
-
-1. Add "X-IBM-Client-Id". <br>
-![alt text](./images/image-9b.png)
-
-1. Similarly, add "X-IBM-Client-Secret". <br>
-![alt text](./images/image-9c.png)
-
-1. Now, click "Security" section and then click on <\Add Security Schema\>. <br>
-![alt text](./images/image-9d.png)
-
-	First, select both apikeys, then click on \<Create AND group (2 selected)\> button. <br>
-![alt text](./images/image-9e.png)
-
-
-	Now, click <\Add\>. <br>
-	![alt text](./images/image-9f.png) <br>
-
-	![alt text](./images/image-9g.png)
-
-
-<br>
 
 
 # 4. Publish API<a name="publish-api"></a>
@@ -259,11 +245,17 @@ Here, you will publish the API to IBM DataPower Nano Gateway and Developer Porta
 
 	![alt text](./images/image-20.png)
 
-1. Click on Catalog button. Don't worry if that little window disappears quickly, you should be able to access the Catalog through Manage section in the left. <br>
+1. Click on Catalog button.  <br>
 ![alt text](./images/image-21.png)
 
-1. Navigate to the Portal Section under Catalog Settings, then click on the Portal URL. <br>
-![alt text](./images/image-22.png)
+
+	Don't worry if that little window disappears quickly, you should be able to access the Catalog through Home (or) Manage icons in the left. <br>
+
+	![alt text](images/image-21a.png)
+
+	Navigate to the Portal Section under Catalog Settings, then click on the Portal URL. <br>
+	![alt text](./images/image-22.png)
+
 
 <br>
 
@@ -281,7 +273,7 @@ Here, you will publish the API to IBM DataPower Nano Gateway and Developer Porta
 ![alt text](./images/image-26.png)
 
 
-1. THis is the Developer Portal Welcome page. <br>
+1. This is the Developer Portal Welcome page. <br>
 ![alt text](./images/image-27.png)
 
 1. Click on "API Products". <br>
@@ -364,7 +356,7 @@ Congratulations, you have completed the **Create, Secure, publish, subscribe, an
 
 -   Create an API by importing an OpenAPI definition for an existing REST service
 
--   Configure ClientID/Secret Security, endpoints, CORS, and proxy to invoke endpoint
+-   Configure ClientID/Secret Security, endpoints, and proxy to invoke endpoint
 
 -   Publish an API to IBM DataPower Nano Gateway, and to a Developer Portal to socialize the API for developers to consume the API.
 

@@ -11,10 +11,10 @@
 - [2. IBM App Connect - Deploying the backend REST Service](#deploy)
 - [3. Import an API into the Developer Workspace](#import_api)
 	* [3a. Create project](#create-project)
-	* [3b. Add API ](#add-api)
-	* [3c. Configure DataPower API Gateway Policy](#config-api-gateway-policy)
-	* [3d. Configure CORS](#config-api-cors)
-	* [3e. Configure Security](#config-api-security)
+	* [3b. Create API ](#add-api)
+	* [3c. Configure Security](#config-api-security)	
+	* [3d. Configure DataPower API Gateway Policy](#config-api-gateway-policy)
+
 - [4. Publish API](#publish-api)
 - [5. API Connect Developer Portal<](#devportal)
 	* [5a. Subscribe API](#devportal-subscribe)
@@ -130,96 +130,103 @@ You will be importing the backend REST API definition into IBM API Connect Studi
 
 ## 3a. Create project <a name="create-project"></a>
 
-1. Click **Create New Project**.
+1. Click **Create**.
 ![alt text](images/image-6.png)
 
-	Name it customer-database-agw, where agw stands for the API Gateway. <br>
-![alt text](images/image-6a.png)
+1. Clicn **Project** tile. <br>
 
-1.  Open the project customer-database-agw. 
+	![alt text](images/image-6a.png)
+
+1. Enter, <br>
+Project Name: **customer-database-agw**, where agw stands for the API Gateway. <br>
+Description: **Customer Database for DataPower Api Gateway** (optional) <br>
+
 ![alt text](images/image-6b.png)
 
+1. Click **\<Create\>** <br>
 
-## 3b. Add API <a name="add-api"></a>
+	![alt text](images/image-6c.png)
 
-1. Click "Add API"
-![alt text](images/image-6c.png)
+<br>
 
-1. Click "Import". 
-![alt text](images/image-6d.png)
 
-1. Click on "drag and drop" 
-![alt text](./images/image-6e.png)
+## 3b. Create API <a name="add-api"></a>
 
-1. Select Customer_Database-1.0.0.yaml <br>
-![alt text](./images/image-6f.png)
+1. Click on the "API" tile. <br>
 
-1. Click \<Create\>. <br>
-![alt text](./images/image-6g.png)
+	![alt text](./images/image-6d.png)
+
+	![alt text](images/image-6i.png)
+
+	Fill in the values as below. <br>
+
+	Click on "drag and drop" 
+
+	Select Customer_Database-1.0.0.yaml <br>
+	![alt text](./images/image-6f.png)
+
+	![alt text](./images/image-6e.png)
+	
+	Clicn **\<Next\>** <br>
+
+	Select gateway as **"DataPower API Gateway"**, <br>
+	Policy Sequence Name: **customer-database-agw-policy** <br>
+
+	![alt text](images/image-6h.png)
+
+	Clicn **\<Create\>** <br>
 
 	Your backend REST API has been imported successfully. <br>
-
-
-## 3c. Configure DataPower API Gateway Policy<a name="config-api-gateway-policy"></a>
-
-1. Click (+) sign next to "Policy Sequence". <br>
-![alt text](./images/image-7a.png)
-
-1. Select "DataPower API Gateway", and name the policy as "customer-database-agw-policy", then select the API using the drop-down. <br>
-Click \<Add\>.
-![alt text](./images/image-7b.png)
-
-1. Click on "Invoke" policy. <br>
-![alt text](./images/image-7c.png)
-
-	Append **$(api.operation.path)** at the end of the backend URL. <br>
-![alt text](./images/image-7d.png)
+	
+	![alt text](./images/image-6g.png)
 
 
 
-## 3d. Configure CORS<a name="config-api-cors"></a>
-
-1. Click on the API Customer_Database under APIs section (left), then scroll down and click on CORS (Cross-Origin Resource Sharing). <br>
-
-1. Click <\Add\>. <br>
-![alt text](./images/image-8a.png)
-
-1. Enter name, namespace (project), then click <\Add\>. <br>
-![alt text](./images/image-8b.png)
-
-1. Edit CORS. <br>
-![alt text](./images/image-8c.png)
-
-	SCROLL down, and uncheck "Expose headers", then Save. <br>
-![alt text](./images/image-8d.png)
-
-
-## 3e. Configure Security<a name="config-api-security"></a>
+## 3c. Configure Security<a name="config-api-security"></a>
 
 1. Click the Components section
-Scroll down to "Components" section, then on the right side again scroll down to "Security Schemas" section. <br>
 
-1. Click <\Add Security Schema\>. <br>
-![alt text](./images/image-9a.png)
+	![alt text](images/image-9a.png)
+
+1. Scroll down to **Security Scheme** section, and Click **\<Add security scheme\>**. <br>
+
+	![alt text](images/image-9b.png)
 
 1. Add "X-IBM-Client-Id". <br>
-![alt text](./images/image-9b.png)
+	![alt text](images/image-9c.png)
 
-1. Similarly, add "X-IBM-Client-Secret". <br>
-![alt text](./images/image-9c.png)
+1.	Similarly, add "X-IBM-Client-Secret". <br>
+	![alt text](images/image-9d.png)
 
-1. Now, click "Security" section and then click on <\Add Security Schema\>. <br>
-![alt text](./images/image-9d.png)
+	![alt text](images/image-9e.png)
 
-	First, select both apikeys, then click on <\Create AND group (2 selected)\> button. <br>
-![alt text](./images/image-9e.png)
+1. Now scroll to the top then click "Security" section. <br>
+	![alt text](images/image-9f.png)
+
+1. Click on <\Add Security Schema\>. <br>
+	![alt text](images/image-9g.png)
+
+1. First, select both apikeys, then click on <\Create AND group (2 selected)\> button. <br>
+![alt text](images/image-9h.png)
+
+1. Now, click <\Add\>. <br>
+	![alt text](images/image-9i.png)
+
+	![alt text](images/image-9j.png)
+
+<br>
 
 
-	Now, click <\Add\>. <br>
-	![alt text](./images/image-9f.png) <br>
+## 3d. Configure DataPower API Gateway Policy<a name="config-api-gateway-policy"></a>
 
-	![alt text](./images/image-9g.png)
+1. Click the policy under 
+![alt text](./images/image-7a.png)
 
+1. Click on "Invoke" policy. <br>
+![alt text](./images/image-7b.png)
+
+1. Replace **\$(request.path)** with **\$(api.operation.path)** at the end of the backend URL. <br>
+![alt text](./images/image-7d.png)
 
 <br>
 
@@ -235,11 +242,18 @@ Here, you will publish the API to IBM DataPower API Gateway and Developer Portal
 
 	![alt text](./images/image-20.png)
 
-1. Click on Catalog button. Don't worry if that little window disappears quickly, you should be able to access the Catalog through Manage section in the left. <br>
+	![alt text](images/image-20a.png)
+
+
+1. Click on Catalog button.  <br>
 ![alt text](./images/image-21.png)
 
-1. Navigate to the Portal Section under Catalog Settings, then click on the Portal URL. <br>
-![alt text](./images/image-22.png)
+	Don't worry if that little window disappears quickly, you should be able to access the Catalog through Home (or) Manage icons in the left. <br>
+
+	![alt text](images/image-21a.png)
+
+	Navigate to the Portal Section under Catalog Settings, then click on the Portal URL. <br>
+	![alt text](./images/image-22.png)
 
 <br>
 
@@ -250,8 +264,9 @@ Here, you will publish the API to IBM DataPower API Gateway and Developer Portal
 ![alt text](./images/image-23.png)
 
 1. Click on \<Sign up\> button. <br>
-![alt text](./images/image-24.png)
-![alt text](./images/image-25.png)
+	![alt text](./images/image-24.png)
+
+	![alt text](./images/image-25.png)
 
 1. Login as student(n) now. <br>
 ![alt text](./images/image-26.png)
@@ -330,7 +345,7 @@ Congratulations, you have completed the **Create, Secure, publish, subscribe, an
 
 -   Create an API by importing an OpenAPI definition for an existing REST service
 
--   Configure ClientID/Secret Security, endpoints, CORS, and proxy to invoke endpoint
+-   Configure ClientID/Secret Security, endpoints, and proxy to invoke endpoint
 
 -   Publish an API for developers
 

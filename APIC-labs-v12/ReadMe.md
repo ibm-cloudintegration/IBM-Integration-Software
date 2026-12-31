@@ -23,7 +23,7 @@ These lab exercises will walk you through designing, publishing, and securing AP
 |-------------------------|------------------------------------------------------------------------------------------------------------|
 | [GraphQL API](APIC12forGraphQL/ReadMe.md)       | **COMING SOON** <br>
 |-------------------------|------------------------------------------------------------------------------------------------------------|
-| [Test APIs - using smartgenerator](APIC12TestAPI/ReadMe.md | **COMING SOON** <br>
+| [Test APIs - Generate Testcases](TestAPIs/ReadMe.md | Generate Tests and testcases in API Studio.  <br>
 |-------------------------|------------------------------------------------------------------------------------------------------------|
 
 

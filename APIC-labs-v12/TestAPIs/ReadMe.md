@@ -43,10 +43,10 @@ Click on the (+) sign to create Testcase. <br>
 ![alt text](images/image-2.png)
 
 Provide Test name, API to test as above. <br>
-Test name: Test-1 <br>
-API to test: customer-database-ngw <br>
+**Test name:** Test-1 <br>
+**API to test:** customer-database-ngw <br>
 
-Click **<\Create\>**.
+Click **\<Create\>**.
 
 Notice that Test, Environment, and Assertions are genreated automatically. <br>
 
